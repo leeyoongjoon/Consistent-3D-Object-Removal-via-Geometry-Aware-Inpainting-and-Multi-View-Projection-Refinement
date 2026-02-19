@@ -21,3 +21,4 @@ imageio-ffmpeg
 numpy==1.26.3
 ninja==1.11.1.4
 mediapy
+tensorboard

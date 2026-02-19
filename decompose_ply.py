@@ -4,8 +4,6 @@ import numpy as np
 from torch import nn
 import os
 from plyfile import PlyData, PlyElement
-import transformations as tr
-from utils.sh_utils import eval_sh, SH2RGB, RGB2SH
 
 def construct_list_of_attributes(features_dc, features_rest, scaling, rotation, exclude_filter=False):
     l = ['x', 'y', 'z', 'nx', 'ny', 'nz']

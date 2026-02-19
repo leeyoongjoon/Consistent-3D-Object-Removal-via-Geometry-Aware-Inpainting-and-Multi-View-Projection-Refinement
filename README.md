@@ -23,8 +23,8 @@ pip install torch==2.0.0 torchvision==0.15.1 torchaudio==2.0.1 --index-url https
 pip install submodules/diff-gaussian-rasterization --no-build-isolation
 pip install submodules/simple-knn  --no-build-isolation
 pip install -r requirements.txt
-pip install "git+https://github.com/erikwijmans/Pointnet2_PyTorch.git#egg=pointnet2_ops&subdirectory=pointnet2_ops_lib"
-pip install --upgrade https://github.com/unlimblue/KNN_CUDA/releases/download/0.2/KNN_CUDA-0.2-py3-none-any.whl
+pip install "git+https://github.com/erikwijmans/Pointnet2_PyTorch.git#egg=pointnet2_ops&subdirectory=pointnet2_ops_lib" --no-build-isolation
+pip install --upgrade https://github.com/unlimblue/KNN_CUDA/releases/download/0.2/KNN_CUDA-0.2-py3-none-any.whl --no-build-isolation
 
 cd Point-MAE/extensions/chamfer_dist
 python setup.py install --user
@@ -64,11 +64,11 @@ data
 |____COR
 │  |____{scene name} 
 |     |______images
-│     |______masks     
+│     |______mask   
 |     |______referene
 │     |   |____mask
 |     |   |  |___{unseen_mask_name}.png
-│     |   |____dilated_mask
+│     |   |____mask_dilate
 |     |   |  |___{unseen_mask_name}.png
 │     |   |____{reference_image_name}.png
 |     |______sparse
@@ -76,11 +76,11 @@ data
 |____usid
 │  |____{scene name} 
 |     |______images
-│     |______masks     
+│     |______mask
 |     |______referene
 │     |   |____mask
 |     |   |  |___{unseen_mask_name}.png
-│     |   |____dilated_mask
+│     |   |____mask_dilate
 |     |   |  |___{unseen_mask_name}.png
 │     |   |____{reference_image_name}.png
 |     |______sparse
@@ -128,14 +128,6 @@ After creating the unseen mask and reference image, modify the following argumen
   Name of the reference image. ex\) <ref_name>.png
   #### --images / -i
   Alternative subdirectory for COLMAP images (```images``` by default).
-  #### --gt_idx, --train_gt
-  We created parameters based on the COR-NeRF dataset, where the GT for the preceding index has training data in the subsequent index.
-
-  When --train_gt == 1, the image corresponding to [:gt_idx] in the entire image list is used for training.
-
-  When --train_gt == 0, the image corresponding to [gt_idx:] in the entire image list is used for training.
-
-  Therefore, for usid data where the GT is in the latter index, the argument must be used in reverse. 
 
 </details>
 <br>
